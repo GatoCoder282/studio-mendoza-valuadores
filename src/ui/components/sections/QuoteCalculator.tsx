@@ -110,7 +110,7 @@ export function QuoteCalculator() {
               <div
                 role="radiogroup"
                 aria-label="Tipo de propiedad"
-                className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3"
+                className="mt-3 grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-2"
               >
                 {PROPERTY_TYPES.map((type) => {
                   const Icon = TYPE_ICONS[type.id];
@@ -123,7 +123,7 @@ export function QuoteCalculator() {
                       aria-checked={active}
                       onClick={() => handleTypeChange(type.id)}
                       className={
-                        'flex cursor-pointer flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] ' +
+                        'flex min-w-0 cursor-pointer flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] ' +
                         (active
                           ? 'border-brand-500 bg-brand-500/10 ring-1 ring-brand-500/40'
                           : 'border-border-ui bg-surface hover:border-brand-300 hover:bg-surface-2')
@@ -134,7 +134,9 @@ export function QuoteCalculator() {
                         strokeWidth={1.75}
                         aria-hidden="true"
                       />
-                      <span className="text-sm font-semibold text-fg">{type.label}</span>
+                      <span className="text-sm font-semibold leading-tight text-fg">
+                        {type.label}
+                      </span>
                     </button>
                   );
                 })}
@@ -144,7 +146,7 @@ export function QuoteCalculator() {
 
             {/* Size */}
             <div className="mt-8">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <label htmlFor={ids.size} className="text-sm font-semibold text-fg">
                   2. Tamaño estimado
                 </label>
@@ -174,7 +176,7 @@ export function QuoteCalculator() {
                 value={size}
                 onChange={(event) => handleSizeChange(event.target.valueAsNumber)}
                 aria-label={`Tamaño estimado en metros cuadrados (de ${minSize} a ${sizeFormatter.format(maxSize)})`}
-                className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-surface-2 accent-brand-500"
+                className="range-brand mt-4"
               />
               <div className="mt-1.5 flex justify-between text-xs text-fg-subtle tabular-nums">
                 <span>{minSize} m²</span>
@@ -232,7 +234,7 @@ export function QuoteCalculator() {
           </div>
 
           {/* ---------------- Result ---------------- */}
-          <div className="flex flex-col justify-between bg-gradient-to-br from-navy-700 to-navy-900 p-7 sm:p-9">
+          <div className="flex flex-col justify-center gap-8 bg-gradient-to-br from-navy-700 to-navy-900 p-7 sm:p-9">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-200">
                 Estimación referencial
@@ -270,7 +272,7 @@ export function QuoteCalculator() {
               </div>
             </div>
 
-            <div className="mt-7">
+            <div>
               <Button
                 type="button"
                 variant="whatsapp"
