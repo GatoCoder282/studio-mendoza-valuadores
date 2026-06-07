@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode toggle (instead of prefers-color-scheme only) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — brand scale (stable across themes)                */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-display: 'Sora', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Navy — derived from the flyer's dark panels */
+  --color-navy-50: #eef3fa;
+  --color-navy-100: #d6e2f1;
+  --color-navy-200: #aec5e2;
+  --color-navy-300: #7b9fcb;
+  --color-navy-400: #436695;
+  --color-navy-500: #1d3b66;
+  --color-navy-600: #122d52;
+  --color-navy-700: #0b2545;
+  --color-navy-800: #081a33;
+  --color-navy-900: #050f1f;
+  --color-navy-950: #03080f;
+
+  /* Brand blue — derived from the flyer's logo / light-blue accents */
+  --color-brand-50: #eef6fd;
+  --color-brand-100: #d6e9f9;
+  --color-brand-200: #b0d3f1;
+  --color-brand-300: #84b9e6;
+  --color-brand-400: #6ba9dd;
+  --color-brand-500: #4f94cd;
+  --color-brand-600: #3a78b0;
+  --color-brand-700: #2f6090;
+  --color-brand-800: #294f74;
+  --color-brand-900: #25425f;
+
+  /* WhatsApp */
+  --color-wa: #25d366;
+  --color-wa-strong: #1da851;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 1px 2px rgb(8 26 51 / 0.06), 0 8px 24px -12px rgb(8 26 51 / 0.18);
+  --shadow-lift: 0 1px 2px rgb(8 26 51 / 0.08), 0 18px 40px -18px rgb(8 26 51 / 0.28);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Semantic theme tokens — swap between light / dark                  */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #f4f7fb;
+  --bg-grad: #e7eef8;
+  --surface: #ffffff;
+  --surface-2: #eef3fa;
+  --border: #dce6f2;
+  --border-strong: #c4d4e6;
+  --fg: #0a1c33;
+  --fg-muted: #4f6079;
+  --fg-subtle: #6b7c93;
+  --primary: #0b2545;
+  --primary-hover: #122d52;
+  --primary-fg: #ffffff;
+  --accent: #2f6090;
+  --on-navy: #eaf2fb;
+  --on-navy-muted: #a9c2dd;
+  --ring: #4f94cd;
+}
+
+.dark {
+  --bg: #050d19;
+  --bg-grad: #081428;
+  --surface: #0c1b30;
+  --surface-2: #112440;
+  --border: #1d3454;
+  --border-strong: #28466c;
+  --fg: #e9f1fb;
+  --fg-muted: #a3b6cf;
+  --fg-subtle: #8197b2;
+  --primary: #3a78b0;
+  --primary-hover: #4787bf;
+  --primary-fg: #ffffff;
+  --accent: #84b9e6;
+  --on-navy: #eaf2fb;
+  --on-navy-muted: #a9c2dd;
+  --ring: #6ba9dd;
+}
+
+/* Map semantic vars to Tailwind utilities (bg-surface, text-fg, ...) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border-ui: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--ring) 35%, transparent);
+    color: var(--fg);
+  }
+
+  /* Visible, on-brand focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect reduced-motion preference globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reveal-on-scroll utility (progressive enhancement)                */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Subtle dotted grid used behind hero / sections */
+  .bg-grid {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ring) 22%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* On-mount entrance for above-the-fold (hero) content */
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .animate-rise {
+    animation: rise-in 0.7s var(--ease-out-soft) both;
+  }
+
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  .animate-float {
+    animation: float-y 6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-rise,
+    .animate-float {
+      animation: none !important;
+    }
+  }
+}
