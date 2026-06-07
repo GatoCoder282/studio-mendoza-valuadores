@@ -1,0 +1,5 @@
+{
+  "// Usa el TypeScript del proyecto (node_modules), no el integrado de VS Code": "",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}

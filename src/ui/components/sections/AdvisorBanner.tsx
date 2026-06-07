@@ -2,6 +2,7 @@ import { BadgePercent, Check } from 'lucide-react';
 import { Button } from '@ui/components/primitives/Button';
 import { WhatsAppIcon } from '@ui/components/brand/WhatsAppIcon';
 import { useMessaging } from '@ui/hooks/useMessaging';
+import { useScrollReveal } from '@ui/hooks/useScrollReveal';
 import { ADVISOR_DISCOUNT } from '@domain/valuation/QuoteCalculator';
 
 const PERKS = [
@@ -12,10 +13,11 @@ const PERKS = [
 
 export function AdvisorBanner() {
   const { contact } = useMessaging();
+  const revealRef = useScrollReveal<HTMLElement>();
   const discountLabel = `${Math.round(ADVISOR_DISCOUNT * 100)}%`;
 
   return (
-    <section id="asesores" className="reveal scroll-mt-24 py-10 sm:py-14">
+    <section ref={revealRef} id="asesores" className="reveal scroll-mt-24 py-10 sm:py-14">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-700 via-navy-800 to-navy-900 p-8 shadow-[var(--shadow-lift)] sm:p-12">
           {/* Decorative glow */}

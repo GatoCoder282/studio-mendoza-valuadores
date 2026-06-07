@@ -2,13 +2,15 @@ import { Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@ui/components/primitives/Button';
 import { WhatsAppIcon } from '@ui/components/brand/WhatsAppIcon';
 import { useMessaging } from '@ui/hooks/useMessaging';
+import { useScrollReveal } from '@ui/hooks/useScrollReveal';
 import { BUSINESS } from '@infrastructure/config/businessConfig';
 
 export function FinalCta() {
   const { contact } = useMessaging();
+  const revealRef = useScrollReveal<HTMLElement>();
 
   return (
-    <section id="contacto" className="reveal scroll-mt-24 py-16 sm:py-20">
+    <section ref={revealRef} id="contacto" className="reveal scroll-mt-24 py-16 sm:py-20">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-border-ui bg-gradient-to-br from-navy-700 via-navy-800 to-navy-900 px-7 py-14 text-center shadow-[var(--shadow-lift)] sm:px-12">
           <div
